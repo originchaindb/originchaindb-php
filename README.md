@@ -8,9 +8,8 @@ for these operations, with native PHP types and conventions.
 
 **Requirements:** PHP 8.2+ with cURL and JSON extensions; Composer for installation. **Package:** `originchain/originchaindb`.
 
-> This README describes the **1.0.0-rc.1 source candidate**. It has not been
-> published to package registries. Follow the source installation below; an older
-> registry package may expose a different API.
+> **1.0.0-rc.1** is a release candidate, published on Packagist as
+> [`originchain/originchaindb`](https://packagist.org/packages/originchain/originchaindb).
 
 [Install](#installation) | [Connect](#connect-and-run-your-first-query) |
 [Examples](#product-catalog-example) | [Results](#understanding-sql-results) |
@@ -18,27 +17,24 @@ for these operations, with native PHP types and conventions.
 
 ## Installation
 
-Prepare the SDK checkout:
+In your application's directory, require the release candidate:
+
+```sh
+composer require "originchain/originchaindb:1.0.0-rc.1"
+```
+
+Composer supplies the PSR-4 autoloader. Commit the application's `composer.lock`,
+which records the exact version. See the [changelog](CHANGELOG.md) before updating.
+
+### Install from source
+
+To run the examples or work on the SDK, prepare a checkout:
 
 ```sh
 git clone https://github.com/originchaindb/originchaindb-php.git
 cd originchaindb-php
 composer install
 ```
-
-To use it from another application, run these commands in that application's
-directory, replacing the path with your checkout:
-
-```sh
-composer config repositories.originchaindb path /absolute/path/to/originchaindb-php
-composer require "originchain/originchaindb:@dev"
-```
-
-Composer supplies the PSR-4 autoloader. Commit the application's `composer.lock`
-and keep its referenced checkout at the revision you have reviewed.
-
-Pin a reviewed source commit in your application or build process. See the
-[changelog](CHANGELOG.md) before updating.
 
 ## Connect and run your first query
 
